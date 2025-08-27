@@ -104,6 +104,25 @@ Basic mocking:
         assert resp.json() == {"error": "not found"}
         assert mock.calls == 1
 
+Support dynamic response generation
+
+.. code:: python
+
+    import pook
+    import requests
+
+    @pook.on
+    def test_dynamic():
+        def resp_build(req, resp):
+            return {'test': 1234, 'path': req.url.path, 'search': req.query['q']}
+
+        mock = pook.get('http://example.com/test?q=terms', reply=200, response_json=resp_build)
+
+        resp = requests.get('http://example.com/test')
+        assert resp.status_code == 200
+        assert resp.json() == {'test': 1234, 'path': '/test', 'search': 'terms'}
+        assert mock.calls == 1
+
 Using the chainable API DSL:
 
 .. code:: python

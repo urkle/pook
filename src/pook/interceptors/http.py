@@ -80,7 +80,7 @@ class HTTPClientInterceptor(BaseInterceptor):
 
         # Shortcut to mock response
         res = mock._response
-        res_body = res._body or b""
+        res_body = body = res.get_body(req) or b""
         chunks = res_body if isinstance(res_body, list) else [res_body]
         res_body = b"".join(chunks)
 

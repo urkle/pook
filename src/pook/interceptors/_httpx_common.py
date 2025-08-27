@@ -70,11 +70,11 @@ class MockedTransportMixin:
     def _get_content(self, body):
         return body
 
-    def _build_response(self, httpx_request, mock_response: Response):
+    def _build_response(self, httpx_request, mock_response: Response, pook_request: Request):
         res = self.response_cls(
             status_code=mock_response._status,
             headers=mock_response._headers,
-            content=self._get_content(mock_response._body),
+            content=self._get_content(mock_response.get_body(pook_request)),
             extensions={
                 # TODO: Add HTTP2 response support
                 "http_version": b"HTTP/1.1",
@@ -125,7 +125,7 @@ class AsyncTransportMixin(MockedTransportMixin):
         if mock._delay:
             await asyncio.sleep(mock._delay / 1000)
 
-        return self._build_response(request, mock._response)
+        return self._build_response(request, mock._response, pook_request)
 
 
 class SyncTransportMixin(MockedTransportMixin):
@@ -143,4 +143,4 @@ class SyncTransportMixin(MockedTransportMixin):
             transport = self._original_transport_for_url(self._client, request.url)
             return transport.handle_request(request)
 
-        return self._build_response(request, mock._response)
+        return self._build_response(request, mock._response, pook_request)

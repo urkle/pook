@@ -67,7 +67,7 @@ class AIOHTTPInterceptor(BaseInterceptor):
         if res._body:
             transfer_encoding = _res.headers.get("Transfer-Encoding", "")
             _res.content = SimpleContent(
-                res._body, chunked=transfer_encoding.lower() == "chunked"
+                res.get_body(req), chunked=transfer_encoding.lower() == "chunked"
             )
         else:
             # Define `_content` attribute with an empty string to

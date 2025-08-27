@@ -101,7 +101,7 @@ class Urllib3Interceptor(BaseInterceptor):
 
         # Shortcut to mock response and response body
         res = mock._response
-        body = res._body
+        body = res.get_body(req)
 
         # Aggregate headers as list of tuples for interface compatibility
         headers = list(res._headers.iterlines())
@@ -117,7 +117,7 @@ class Urllib3Interceptor(BaseInterceptor):
             body.chunk_left = None
         else:
             # Assume that the body is a bytes-like object
-            body = io.BytesIO(res._body)
+            body = io.BytesIO(body)
 
         # Return mocked HTTP response
         return HTTPResponse(
