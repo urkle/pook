@@ -54,8 +54,13 @@ packages = ["src/pook"]
 
 [tool.hatch.envs.default]
 python = "3.14"
-dependencies = [
-    "pre-commit~=4.0",
+dependency-groups = [
+    "dev"
+]
+
+[dependency-groups]
+dev = [
+     "pre-commit~=4.0",
     "ty==1.5.0",
 
     "pytest~=8.3",
